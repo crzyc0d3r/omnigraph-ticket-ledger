@@ -40,21 +40,7 @@ two notes and one check on the ticket branch, and a final stage of `merged`.
 
 ## What gets committed
 
-```mermaid
-flowchart TD
-    A[Two workers read T-010] --> B{Conditional claim}
-    B -->|Stale head| C[Refuse second worker]
-    B -->|Lease| D[Supervisor checks T-002 and spec]
-    D --> E[Graph branch ticket/T-010]
-    D --> F[Git worktree factory/T-010]
-    F --> G[Browser tests pinned revision]
-    G --> E
-    E --> H[Verify evidence and preview graph merge]
-    H --> I[Reserve landing on main]
-    I --> J[Merge tested Git revision]
-    J --> K[Merge graph branch]
-    K --> L[Record both revisions and actor history]
-```
+![How two workers claim T-010, test a Git revision and merge the code and its Omnigraph evidence.](docs/architecture.svg)
 
 Both workers read the same open ticket before attempting a conditional
 mutation. Each supplies the graph commit returned with its read. The

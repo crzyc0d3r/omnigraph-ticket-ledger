@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1034" viewBox="0 0 960 1034" role="img" aria-labelledby="title description" font-family="Segoe UI">
+  <title id="title">Claim, evaluate and land ticket T-010</title>
+  <desc id="description">Only a worker with the current graph revision can claim T-010. The supervisor checks T-002 and the spec.
+    The builder records notes on the ticket branch and changes code in a separate Git worktree.
+    A browser tests the pinned revision, and the evaluator records the result and screenshot digest on the graph branch.
+    After checking both branches and previewing the merge, the queue reserves landing, merges Git first, then merges the graph.
+    A receipt links the revisions to the actors. An expired build lease can be reclaimed before landing.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; text-anchor: middle; }
+      .heading { font-size: 29px; font-weight: 700; letter-spacing: -.6px; }
+      .label { font-size: 24px; font-weight: 650; letter-spacing: -.3px; }
+      .detail { font-size: 20px; font-weight: 400; fill: #c0cfe2; }
+      .route { font-size: 19px; font-weight: 600; }
+      .ink { fill: #f1f5fc; }
+      .terminal { fill: #dae8fa; }
+      .reverse { fill: #10213a; }
+      .teal { color: #57e0cb; fill: currentColor; }
+      .blue { color: #8eb5ff; fill: currentColor; }
+      .orange { color: #ffad79; fill: currentColor; }
+      .neutral { color: #c1d4ea; fill: currentColor; }
+      .teal-panel { fill: #103633; stroke: #347d74; stroke-width: 1.5; }
+      .blue-panel { fill: #192e50; stroke: #466a9d; stroke-width: 1.5; }
+      .pool { fill: #203249; stroke: #849db9; stroke-width: 2; }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="1032" rx="24" fill="#101b2a" stroke="#304157" stroke-width="2"/>
+  <!-- Conditional claim on the graph head -->
+  <rect class="terminal" x="289" y="24" width="382" height="60" rx="30"/>
+  <g fill="none" stroke="#129c8b" stroke-width="3.5" stroke-linecap="round" transform="translate(326 54)">
+    <circle cy="-7" r="6"/>
+    <path d="M-10 12q0-11 10-11t10 11"/>
+  </g>
+  <g fill="none" stroke="#426ca9" stroke-width="3.5" stroke-linecap="round" transform="translate(351 54)">
+    <circle cy="-7" r="6"/>
+    <path d="M-10 12q0-11 10-11t10 11"/>
+  </g>
+  <text class="label reverse" x="508" y="62">Two workers read T-010</text>
+  <g class="neutral">
+    <path d="M480 84v26" fill="none" stroke="#c1d4ea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#c1d4ea" transform="translate(480 117)"/>
+  </g>
+  <rect class="pool" x="315" y="121" width="330" height="80" rx="16"/>
+  <text class="label ink" x="480" y="153">Conditional claim</text>
+  <text class="detail" x="480" y="181">Compare graph revisions</text>
+  <g class="orange">
+    <path d="M646 161h42" fill="none" stroke="#ffad79" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="8 8"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#ffad79" transform="translate(695 161) rotate(-90)"/>
+    <text class="label" x="816" y="154">Stale revision</text>
+    <text class="detail" x="816" y="182">Refuse the claim</text>
+    <path d="M64 586H52q-23 0-23-23V184q0-23 23-23h250" fill="none" stroke="#ffad79" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" stroke-dasharray="8 8"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#ffad79" transform="translate(310 161) rotate(-90)"/>
+    <text class="route" x="168" y="146">Build lease expires</text>
+    <text class="detail" x="168" y="189">Retry with a new lease</text>
+  </g>
+  <g class="neutral">
+    <path d="M480 202v20" fill="none" stroke="#c1d4ea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#c1d4ea" transform="translate(480 229)"/>
+    <text class="label ink" x="480" y="258">Lease granted</text>
+    <text class="detail" x="480" y="285">The supervisor checks T-002 and the spec.</text>
+  </g>
+  <!-- The builder isolates both the code and the ticket history. -->
+  <g class="teal">
+    <path d="M452 300q0 15-18 15H270q-20 0-20 20" fill="none" stroke="#57e0cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#57e0cb" transform="translate(250 342)"/>
+    <text class="heading" x="250" y="375">Omnigraph branch</text>
+    <text class="detail" x="250" y="403">ticket/T-010</text>
+    <g transform="translate(250 471)">
+      <g fill="none" stroke="#57e0cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+        <path d="M-150 49h300" opacity=".36"/>
+        <path d="M-115 49c26 0 17-51 50-51H124"/>
+        <path d="M-52-3v-18M59-3v-18" stroke-width="2"/>
+      </g>
+      <g transform="translate(-52 -37)">
+        <rect x="-46" y="-15" width="92" height="30" rx="7" fill="#57e0cb" fill-opacity=".10" stroke="#57e0cb" stroke-width="1.6"/>
+        <path d="M-34-5h22m7 0h31M-34 5h12m7 0h22m7 0h19" stroke-width="2.6" fill="none" stroke="#57e0cb" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(59 -37)">
+        <rect x="-46" y="-15" width="92" height="30" rx="7" fill="#57e0cb" fill-opacity=".10" stroke="#57e0cb" stroke-width="1.6"/>
+        <path d="M-34-5h22m7 0h31M-34 5h12m7 0h22m7 0h19" stroke-width="2.6" fill="none" stroke="#57e0cb" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g stroke="#57e0cb" stroke-width="2.5" transform="translate(-115 49)">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#57e0cb"/>
+      </g>
+      <g stroke="#57e0cb" stroke-width="2.5" transform="translate(-52 -2)">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#57e0cb"/>
+      </g>
+      <g stroke="#57e0cb" stroke-width="2.5" transform="translate(59 -2)">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#57e0cb"/>
+      </g>
+      <g stroke="#57e0cb" stroke-width="2.5" transform="translate(125 -2)">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#57e0cb"/>
+      </g>
+      <g stroke="#57e0cb" stroke-width="2.5" transform="translate(110 49)" opacity=".7">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#57e0cb"/>
+      </g>
+      <text class="route" x="0" y="41">main</text>
+    </g>
+    <rect class="teal-panel" x="64" y="548" width="372" height="78" rx="14"/>
+    <text class="label ink" x="250" y="580">Record the evidence</text>
+    <text class="detail" x="250" y="608">Two notes and a browser receipt</text>
+    <path d="M250 626v56q0 20 20 20h15" fill="none" stroke="#57e0cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#57e0cb" transform="translate(292 702) rotate(-90)"/>
+    <text class="route" x="154" y="682">Check digest</text>
+  </g>
+  <g class="blue">
+    <path d="M508 300q0 15 18 15h164q20 0 20 20" fill="none" stroke="#8eb5ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#8eb5ff" transform="translate(710 342)"/>
+    <text class="heading" x="710" y="375">Git worktree</text>
+    <text class="detail" x="710" y="403">factory/T-010</text>
+    <g transform="translate(710 474)">
+      <path d="M-144-40v88M-144 7c0-30 37-2 37-36v-10" fill="none" stroke="#8eb5ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+      <g stroke="#8eb5ff" stroke-width="2.5" transform="translate(-144 -38)">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#8eb5ff"/>
+      </g>
+      <g stroke="#8eb5ff" stroke-width="2.5" transform="translate(-144 40)">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#8eb5ff"/>
+      </g>
+      <g stroke="#8eb5ff" stroke-width="2.5" transform="translate(-107 -38)">
+        <circle r="8" fill="#101b2a"/>
+        <circle r="3" stroke="none" fill="#8eb5ff"/>
+      </g>
+      <rect x="-74" y="-55" width="208" height="110" rx="10" fill="#192e50" stroke="#8eb5ff" stroke-width="2"/>
+      <path d="M-74-31h208" stroke-width="1.7" fill="none" stroke="#8eb5ff" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="-59" cy="-43" r="3"/>
+      <circle cx="-48" cy="-43" r="3"/>
+      <circle cx="-37" cy="-43" r="3"/>
+      <rect x="-57" y="-19" width="172" height="30" rx="6" fill="#274783" stroke="#8eb5ff" stroke-width="1.8"/>
+      <circle cx="-40" cy="-6" r="6" stroke-width="2.2" fill="none" stroke="#8eb5ff" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-36-1l6 6M-18-4h48M-56 26h97M-56 40h66" stroke-width="3" fill="none" stroke="#8eb5ff" stroke-linecap="round" stroke-linejoin="round"/>
+      <text class="route" x="100" y="2">/</text>
+      <circle cx="108" cy="39" r="17" fill="#103633" stroke="#57e0cb" stroke-width="2"/>
+      <path d="M100 39l6 6 11-13" fill="none" stroke="#57e0cb" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    </g>
+    <rect class="blue-panel" x="524" y="548" width="372" height="78" rx="14"/>
+    <text class="label ink" x="710" y="580">Test the shortcut</text>
+    <text class="detail" x="710" y="608">Run a browser on the pinned code</text>
+    <path d="M524 587h-75" fill="none" stroke="#8eb5ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#8eb5ff" transform="translate(441 587) rotate(90)"/>
+    <path d="M710 626v56q0 20-20 20h-15" fill="none" stroke="#8eb5ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#8eb5ff" transform="translate(668 702) rotate(90)"/>
+    <text class="route" x="806" y="682">Verify commit</text>
+  </g>
+  <!-- Reserve only after the evidence and both revisions check out. -->
+  <rect class="pool" x="296" y="661" width="368" height="82" rx="16"/>
+  <text class="label ink" x="480" y="694">Preview the graph merge</text>
+  <text class="detail" x="480" y="722">Check actors and conflicts</text>
+  <g class="neutral">
+    <path d="M480 744v18" fill="none" stroke="#c1d4ea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#c1d4ea" transform="translate(480 769)"/>
+    <text class="heading ink" x="480" y="802">Reserve landing on main</text>
+    <text class="detail" x="480" y="831">Recheck both branches before merging.</text>
+    <path d="M395 844q0 13-18 13H264q-14 0-14 14" fill="none" stroke="#c1d4ea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#c1d4ea" transform="translate(250 877)"/>
+    <rect class="blue-panel" x="64" y="881" width="372" height="49" rx="14"/>
+    <text class="label ink" x="250" y="914">Merge the tested Git commit</text>
+    <path d="M436 905h76" fill="none" stroke="#c1d4ea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#c1d4ea" transform="translate(519 905) rotate(-90)"/>
+    <rect class="teal-panel" x="524" y="881" width="372" height="49" rx="14"/>
+    <text class="label ink" x="710" y="914">Merge the graph branch</text>
+    <path d="M710 930v35q0 19-19 19h-13" fill="none" stroke="#c1d4ea" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+    <path d="M-7 -10 0 2 7 -10Z" fill="#c1d4ea" transform="translate(671 984) rotate(90)"/>
+  </g>
+  <rect class="terminal" x="293" y="960" width="374" height="50" rx="25"/>
+  <text class="reverse" font-size="21" font-weight="650" x="480" y="992" text-anchor="middle">Two revisions and actor history</text>
+</svg>
