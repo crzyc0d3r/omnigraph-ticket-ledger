@@ -1,0 +1,5 @@
+{"type":"Ticket","data":{"code":"T-002","title":"Search papers by title or author","stage":"merged","owner":"seed","expires":0,"attempt":1,"candidate":""}}
+{"type":"Ticket","data":{"code":"T-010","title":"Press / to focus the search box","stage":"ready","owner":"","expires":0,"attempt":0,"candidate":""}}
+{"type":"Spec","data":{"slug":"keyboard","criteria":"Slash focuses search without typing. Escape in the empty field restores focus. Preserve search by title or author."}}
+{"edge":"DependsOn","from":"T-010","to":"T-002"}
+{"edge":"Requires","from":"T-010","to":"keyboard"}

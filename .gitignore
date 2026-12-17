@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.omni/
+runs/
+evidence/
+artifacts/
+*.log
+.pytest_cache/
+.coverage

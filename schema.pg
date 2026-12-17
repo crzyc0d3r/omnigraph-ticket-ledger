@@ -1,0 +1,45 @@
+node Ticket {
+  code: String @key
+  title: String
+  stage: String
+  owner: String
+  expires: I64
+  attempt: I64
+  candidate: String
+}
+node Spec {
+  slug: String @key
+  criteria: String
+}
+node RunEvent {
+  slug: String @key
+  action: String
+  actor: String
+  runner: String
+  occurred: I64
+  attempt: I64
+}
+node Note {
+  slug: String @key
+  kind: String
+  body: String
+}
+node Evidence {
+  slug: String @key
+  path: String
+  digest: String
+  candidate: String
+  passed: Bool
+}
+node Landing {
+  slug: String @key
+  git: String
+  graph: String
+  credits: String
+}
+edge DependsOn: Ticket -> Ticket
+edge Requires: Ticket -> Spec
+edge Tracks: Ticket -> RunEvent
+edge Annotates: Ticket -> Note
+edge Proves: Ticket -> Evidence
+edge Delivered: Ticket -> Landing

@@ -1,0 +1,69 @@
+query ticket($id: String) {
+  match { $t: Ticket { code: $id } }
+  return { $t.title as title, $t.stage as stage, $t.owner as owner,
+           $t.expires as expires, $t.attempt as attempt, $t.candidate as candidate }
+}
+
+query specification($id: String) {
+  match {
+    $t: Ticket { code: $id }
+    $s: Spec
+    $p: Ticket
+    $t requires $s
+    $t dependsOn $p
+  }
+  return { $s.criteria as criteria, $p.code as dependency, $p.stage as stage }
+}
+
+query events($id: String) {
+  match { $t: Ticket { code: $id } $e: RunEvent $t tracks $e }
+  return { $e.action as action, $e.runner as runner, $e.actor as actor,
+           $e.attempt as attempt, $e.occurred as occurred }
+  order { occurred asc }
+}
+
+query notes($id: String) {
+  match { $t: Ticket { code: $id } $n: Note $t annotates $n }
+  return { $n.kind as kind, $n.body as body }
+  order { kind desc }
+}
+
+query checks($id: String) {
+  match { $t: Ticket { code: $id } $c: Evidence $t proves $c }
+  return { $c.path as path, $c.digest as digest, $c.passed as passed, $c.candidate as candidate }
+}
+
+query landing($id: String) {
+  match { $t: Ticket { code: $id } $m: Landing $t delivered $m }
+  return { $m.git as git, $m.graph as graph, $m.credits as credits }
+}
+
+query transition($id: String, $stage: String, $runner: String, $expiry: I64, $attempt: I64,
+                 $candidate: String, $event: String, $action: String, $actor: String, $now: I64) {
+  update Ticket set { stage: $stage, owner: $runner, expires: $expiry, attempt: $attempt,
+                      candidate: $candidate } where code = $id
+  insert RunEvent { slug: $event, action: $action, actor: $actor, runner: $runner,
+                    occurred: $now, attempt: $attempt }
+  insert Tracks { from: $id, to: $event }
+}
+
+query annotate($id: String, $slug: String, $kind: String, $body: String) {
+  insert Note { slug: $slug, kind: $kind, body: $body }
+  insert Annotates { from: $id, to: $slug }
+}
+
+query evaluate($id: String, $slug: String, $path: String, $digest: String,
+               $candidate: String, $passed: Bool) {
+  insert Evidence { slug: $slug, path: $path, digest: $digest, candidate: $candidate, passed: $passed }
+  insert Proves { from: $id, to: $slug }
+}
+
+query finish($id: String, $git: String, $graph: String, $credits: String,
+             $runner: String, $attempt: I64, $now: I64, $event: String) {
+  update Ticket set { stage: "merged", expires: 0 } where code = $id
+  insert Landing { slug: $id, git: $git, graph: $graph, credits: $credits }
+  insert Delivered { from: $id, to: $id }
+  insert RunEvent { slug: $event, action: "merged", actor: "approver",
+                    runner: $runner, attempt: $attempt, occurred: $now }
+  insert Tracks { from: $id, to: $event }
+}

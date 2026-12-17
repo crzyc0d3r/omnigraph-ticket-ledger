@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research shelf</title>
+<style>
+  * { box-sizing: border-box }
+  body { background:#f9f8f3; color:#182f32; margin:0; font:16px/1.5 system-ui,sans-serif }
+  main { max-width:800px; margin:7vh auto; padding:0 24px }
+  h1 { margin:0 0 28px; font:normal clamp(36px,6vw,58px)/1.06 Georgia,serif; letter-spacing:-.04em }
+  label { display:block; font-size:14px; font-weight:600; margin-bottom:8px }
+  .field { position:relative }
+  input { width:100%; background:white; font:inherit; padding:14px 58px 14px 16px;
+          border:1px solid #879b9a; color:inherit; border-radius:8px }
+  :focus-visible { outline:3px solid #157066; outline-offset:3px }
+  kbd { position:absolute; top:11px; right:14px; border:1px solid #bbcac4; color:#255c54;
+        border-radius:4px; padding:1px 9px; background:#f3f6f4; font-size:18px; pointer-events:none }
+  output { display:block; padding:24px 0 10px; color:#41665e; font-size:14px; font-weight:600 }
+  details { border-top:1px solid #ced5cc; padding:18px 0 }
+  summary { cursor:pointer; font-weight:600; font-size:18px }
+  summary::marker { color:#157066; font-size:14px }
+  small { display:block; font-weight:400; color:#4c6665; margin:4px 0 0 18px }
+  p { margin:10px 0 0 18px; max-width:60ch }
+</style>
+<body>
+<main>
+  <h1>Research shelf</h1>
+  <label for="search">Search by title or author</label>
+  <div class="field"><input id="search" type="search" autocomplete="off" placeholder="Try graph or Delta Lab"></div>
+  <output for="search"></output>
+  <details>
+    <summary>Finding short paths in sparse graphs<small>Delta Lab · 2026</small></summary>
+    <p>A comparison of two search strategies on a map of bicycle paths.</p>
+  </details>
+  <details>
+    <summary>Measuring the cost of a cache miss<small>Harbor Studio · 2025</small></summary>
+    <p>A trace of a small search engine under a burst of repeated queries.</p>
+  </details>
+  <details>
+    <summary>What makes a useful retrieval benchmark?<small>Delta Lab · 2025</small></summary>
+    <p>A scoring guide for source recall and answer relevance.</p>
+  </details>
+  <details>
+    <summary>When a model needs a second look<small>Ibis Group · 2024</small></summary>
+    <p>An experiment on the effect of extra samples in arithmetic tasks.</p>
+  </details>
+</main>
+<script>
+  const search = document.querySelector('#search')
+  const papers = [...document.querySelectorAll('details')]
+  function filterPapers() {
+    const term = search.value.trim().toLowerCase()
+    for (const paper of papers) {
+      const heading = paper.querySelector('summary')
+      const title = heading.firstChild.textContent
+      const author = heading.querySelector('small').textContent.split(' · ')[0]
+      paper.hidden = ![title, author].some(text => text.toLowerCase().includes(term))
+    }
+    const n = papers.filter(paper => !paper.hidden).length
+    document.querySelector('output').value = n === 0 ? 'No matching papers' : n + (n === 1 ? ' paper' : ' papers')
+  }
+  search.addEventListener('input', filterPapers)
+  filterPapers()
+</script>
+</body>
+</html>
